@@ -53,7 +53,22 @@ ITEMS = {
               'on which it is passed"; passed 5 August 1965',
         named='art. 47(2)',
     ),
+    'gio1966': dict(
+        title='Guyana Independence Order 1966',
+        dir='foreign/united-kingdom/1966-guyana-independence-order',
+        uri='uksi/1966/575',
+        pdf='https://www.legislation.gov.uk/uksi/1966/575/pdfs/uksi_19660575_en.pdf',
+        sha256='cad1de305fd7968a48fbdd69d95569be6b48b008414379ab245f15b8693834aa',
+        author='Privy Council',
+        in_force='1966-05-26',
+        basis='s. 1(2): "this Order shall come into operation on 26th May 1966", sections 4 and 13 on 16 May 1966; '
+              'Schedule 2 is the Constitution of Guyana of 1966, in schedule-02/ (arrangement, preamble, art-NNN.md, '
+              'sch-N.md); footnotes.md holds the page footnotes',
+        named='Act No. 2 of 1980, s. 3, and art. 152',
+    ),
 }
+
+ORDER = ['long-title', 'section', 'schedule-01', 'arrangement', 'preamble', 'art', 'sch', 'explanatory-note']
 
 NOTES = {
     "status": [],
@@ -90,8 +105,12 @@ def words(text: str) -> list:
 
 def held_words(folder: Path) -> list:
     out = []
-    for f in sorted(folder.glob('*.md')):
-        if f.name == 'README.md':
+    def key(f):
+        stem = f.stem
+        rank = next((i for i, k in enumerate(ORDER) if stem.startswith(k)), len(ORDER))
+        return rank, stem
+    for f in sorted(folder.rglob('*.md'), key=key):
+        if f.name in ('README.md', 'footnotes.md'):
             continue
         out += words('\n'.join(l for l in f.read_text(encoding='utf-8').splitlines() if not l.startswith('#')))
     return out
@@ -182,8 +201,9 @@ def main():
                     print(tag, ' '.join(o[i1:i2]), '->', ' '.join(t[j1:j2]))
         return
     url = it['pdf']
+    made = 'made' if it['uri'].startswith('uksi') else 'enacted'
     (folder / 'README.md').write_text(
-        f'# {it["title"]}\n\n{it["title"]}, as enacted; in force {it["in_force"]} ({it["basis"]}).\n\n'
+        f'# {it["title"]}\n\n{it["title"]}, as {made}; in force {it["in_force"]} ({it["basis"]}).\n\n'
         f'A reference text: it is not a law of this state; the constitution names it ({it["named"]}).\n\n'
         f'Source: legislation.gov.uk (The National Archives), {url} (page scan of the printed text, sha256 '
         f'`{it["sha256"]}`), transcribed and checked against the scan; see tools/constitution/append.py.\n',
@@ -197,9 +217,9 @@ def main():
                GIT_AUTHOR_DATE=f'{day}T12:00:00+00:00', GIT_COMMITTER_NAME='Lexifina', GIT_COMMITTER_EMAIL=email,
                GIT_COMMITTER_DATE=f'{now} +0000')
     git('add', '--sparse', it['dir'], 'tools/constitution/append.py')
-    msg = (f'Foreign: {it["title"]} (reference text, as enacted)\n\nNamed by the constitution ({it["named"]}). '
+    msg = (f'Foreign: {it["title"]} (reference text, as {made})\n\nNamed by the constitution ({it["named"]}). '
            f'Transcribed from the official page scan.\n\n'
-           f'In-force: {it["in_force"]}\nSource: https://www.legislation.gov.uk/{it["uri"]}/enacted\nKind: reference\n')
+           f'In-force: {it["in_force"]}\nSource: https://www.legislation.gov.uk/{it["uri"]}/{made}\nKind: reference\n')
     git('-c', 'user.name=Lexifina', '-c', f'user.email={email}', 'commit', '-q', '-m', msg, env=env)
     print(git('log', '-1', '--format=%H').strip())
 
