@@ -6,6 +6,8 @@ Run from the repository root, with standard-library Python 3.10 or later:
     python -X utf8 tools/constitution/append.py check  ITEM [--src DIR]   # fetch the scan, check its sha256,
                                                                           # compare the held text with a fresh OCR
     python -X utf8 tools/constitution/append.py commit ITEM               # write README.md and make the commit
+    python -X utf8 tools/constitution/append.py commit ITEM --message M   # a later commit on the same item (e.g.
+                                                                          # corrections), M as its subject line
     python -X utf8 tools/constitution/append.py notes                     # constitution/notes.json + README line
 
 What it does:
@@ -14,7 +16,8 @@ What it does:
    `.cache/constitution/`), checks its sha256 against the one recorded below, and, when pypdfium2 and Tesseract are
    installed, OCRs every page and compares the held transcription with it word by word (letters and digits only,
    in order, ignoring Markdown heading lines), printing each stretch that differs. The transcription was made from
-   two OCR passes of the scan; every word the passes disagreed on was read on the page image. The held files are
+   two OCR passes of the scan; every word the passes disagreed on was read on the page image,
+   and every line where they or the transcription differed was proof-read again on the page image. The held files are
    the transcription: one file per section/article (`# Section N`, the side-note heading, then one line per
    numbered paragraph as printed), as tools/constitution/ukleg.py lays out texts it takes from legislation.gov.uk XML.
 2. `commit` writes the folder's README.md (instrument, date, in-force basis, source and sha256, the provision of
@@ -179,6 +182,7 @@ def main():
     ap.add_argument('item', nargs='?')
     ap.add_argument('--src', default=str(ROOT / '.cache' / 'constitution'))
     ap.add_argument('--slug', default='guyana')
+    ap.add_argument('--message', help='subject line of a later commit on the same item, e.g. corrections')
     a = ap.parse_args()
     if a.cmd == 'list':
         for k, it in ITEMS.items():
@@ -217,8 +221,10 @@ def main():
                GIT_AUTHOR_DATE=f'{day}T12:00:00+00:00', GIT_COMMITTER_NAME='Lexifina', GIT_COMMITTER_EMAIL=email,
                GIT_COMMITTER_DATE=f'{now} +0000')
     git('add', '--sparse', it['dir'], 'tools/constitution/append.py')
-    msg = (f'Foreign: {it["title"]} (reference text, as {made})\n\nNamed by the constitution ({it["named"]}). '
-           f'Transcribed from the official page scan.\n\n'
+    msg = (f'{a.message}\n\n' if a.message else
+           f'Foreign: {it["title"]} (reference text, as {made})\n\nNamed by the constitution ({it["named"]}). '
+           f'Transcribed from the official page scan.\n\n')
+    msg += (
            f'In-force: {it["in_force"]}\nSource: https://www.legislation.gov.uk/{it["uri"]}/{made}\nKind: reference\n')
     git('-c', 'user.name=Lexifina', '-c', f'user.email={email}', 'commit', '-q', '-m', msg, env=env)
     print(git('log', '-1', '--format=%H').strip())
