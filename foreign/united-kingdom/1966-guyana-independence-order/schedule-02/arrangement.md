@@ -45,7 +45,7 @@ THE GOVERNOR-GENERAL
 31. Acting Governor-General.
 32. Oaths to be taken by Governor-General.
 CHAPTER V
-THe EXECUTIVE
+THE EXECUTIVE
 Part 1
 General provisions as to the Government of Guyana
 33. Executive authority of Guyana.
@@ -164,8 +164,7 @@ CHAPTER X
 FINANCE
 109. Establishment of Consolidated Fund.
 110. Withdrawals from Consolidated Fund or other public funds.
-111. Authorisation of expenditure from Consolidated Fund by appro-
-priation.
+111. Authorisation of expenditure from Consolidated Fund by appropriation.
 112. Authorisation of expenditure in advance of appropriation.
 113. Contingencies Fund.
 114. Public debt.
@@ -189,7 +188,7 @@ First Schedule—Action and matters not subject to investigation
 under Part 2 of Chapter V.
 Second Schedule—Alterations to this Constitution to have effect
 if a resolution is passed in accordance with article 73(5).
-Third Schedule—Provisions relating to applicability of Com-
-missions of Inquiry Ordinance to Tribunals appointed under
+Third Schedule—Provisions relating to applicability of Commissions
+of Inquiry Ordinance to Tribunals appointed under
 this Constitution.
 Fourth Schedule—Forms of Oaths.
