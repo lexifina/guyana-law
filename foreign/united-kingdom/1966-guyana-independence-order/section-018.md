@@ -1,0 +1,12 @@
+# Section 18
+## Appeals to Her Majesty in Council and to Judicial Committee if a resolution is passed under article 73(5) of Constitution.
+18.
+If the National Assembly passes a resolution in accordance with the provisions of article 73(5) of the Constitution then—
+(1) as from the day specified in the resolution—
+(a) subject to the provisions of paragraph (2) of this section, no appeal shall lie to Her Majesty in Council, whether as of right or by leave either of Her Majesty in Council or of any court established for Guyana, from any decision given in any civil or criminal matter by any such court ;
+(b) the Judicial Committee shall have and exercise the jurisdiction in respect of appeals from the Court of Appeal and in respect of proceedings concerning Judges of the Supreme Court of Judicature that, in the law of Guyana, is conferred on the Committee by Chapter VII of the Constitution or any Act of Parliament ;
+(c) the provisions of the Judicial Committee Act 1833(a) and of any rules made thereunder from time to time shall, in so far as they relate to the powers of the Committee and the procedure to be adopted with respect to proceedings before the Committee, apply in relation to such appeals to or other proceedings before the Committee, and for that purpose they shall be construed with such modifications, adaptations, qualifications and exceptions as may be necessary by reason of the nature of those proceedings or otherwise to bring them into conformity with the provisions of the Constitution and any such Act ;
+(2) any appeal or petition for special leave to appeal to Her Majesty in Council from a decision of the Court of Appeal, being an appeal or a petition that is pending immediately before the day specified as aforesaid and—
+(a) in the case of an appeal, is one in which the records have been registered in the Office of the Privy Council before that day ; or
+(b) in the case of a petition, is one that has been filed in that Office before that day, shall continue to lie to Her Majesty in Council and may be prosecuted and disposed of in accordance with the law regulating the procedure in such appeals that is in force immediately before that day ;
+(3) any Order made by Her Majesty in Council on any appeal that lies to Her Majesty in Council by virtue of the preceding paragraph or on any appeal that has been made to Her Majesty in Council at any time before the day specified as aforesaid shall be enforced in accordance with the law regulating the enforcement of such Orders that is in force immediately before that day.
