@@ -1,0 +1,11 @@
+A
+•
+SECTION
+GUYANA
+ACT No. 3 of 2007
+RICE FACTORIES (AMENDMENT) ACT 2007
+I assent.
+Bharrat Jagdeo,
+President.
+31' January, 2007.
+ARRANGEMENT OF SECTIONS
