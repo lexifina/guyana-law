@@ -1,0 +1,10 @@
+•
+GUYANA
+ACT No. 11 of 2007
+APPROPRIATION ACT 2007
+I assent.
+Bharrat Jagdeo,
+President.
+28. February, 2007.
+ARRANGEMENT OF SECTIONS
+SECTION
