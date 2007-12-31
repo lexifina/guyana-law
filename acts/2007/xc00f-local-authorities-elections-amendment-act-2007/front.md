@@ -1,0 +1,9 @@
+GUYANA
+ACT No. 27 of 2006
+CUSTOMS (AMENDMENT) ACT 2006
+I assent.
+Bharrat Jagdeo,
+President.
+29th December, 2006.
+ARRANGEMENT OF SECTIONS
+SECTION
