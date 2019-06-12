@@ -1,0 +1,38 @@
+GUYANA
+ACT NO. 17 OF 2019
+THE NATIONAL ACCREDITATION COUNCIL (AMENDMENT) ACT 2019
+ARRANGEMENT OF SECTIONS
+SECTION
+1.
+Short title.
+2.
+Amendment of section 2 of the Principal Act.
+3.
+Amendment of section 4 of the Principal Act.
+4.
+Insertion of new Part IIIA in the Principal Act.
+5.
+Amendment of section 17 of the Principal Act.
+6.
+Insertion of new sections 17A in the Principal Act.
+7.
+Amendment of section 18 of the Principal Act.
+8.
+Amendment of section 19 of the Principal Act.
+9.
+Amendment of Schedule to the Principal Act.
+878 THE OFFICIAL GAZETTE [LEGAL SUPPLEMENT] — A 12TH JUNE, 2019
+
+880 THE OFFICIAL GAZETTE [LEGAL SUPPLEMENT] — A 12TH JUNE, 2019
+
+882 THE OFFICIAL GAZETTE [LEGAL SUPPLEMENT] — A 12TH JUNE, 2019
+
+884 THE OFFICIAL GAZETTE [LEGAL SUPPLEMENT] — A 12TH JUNE, 2019
+
+886 THE OFFICIAL GAZETTE [LEGAL SUPPLEMENT] — A 12TH JUNE, 2019
+
+888 THE OFFICIAL GAZETTE [LEGAL SUPPLEMENT] — A 12TH JUNE, 2019
+
+890 THE OFFICIAL GAZETTE [LEGAL SUPPLEMENT] — A 12TH JUNE, 2019
+
+892 THE OFFICIAL GAZETTE [LEGAL SUPPLEMENT] — A 12TH JUNE, 2019
