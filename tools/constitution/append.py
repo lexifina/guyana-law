@@ -6,6 +6,7 @@ Run from the repository root, with standard-library Python 3.10 or later:
     python -X utf8 tools/constitution/append.py check  ITEM [--src DIR]   # fetch the scan, check its sha256,
                                                                           # compare the held text with a fresh OCR
     python -X utf8 tools/constitution/append.py commit ITEM               # write README.md and make the commit
+    python -X utf8 tools/constitution/append.py notes                     # constitution/notes.json + README line
 
 What it does:
 
@@ -21,10 +22,14 @@ What it does:
    body at an address that cannot exist, dated noon UTC on the in-force day (before 1970: 1970-01-01, the true
    date in the `In-force:` trailer), `Kind: reference`; committer Lexifina, dated now, never earlier than HEAD's
    committer date.
+3. `notes` writes constitution/notes.json (NOTES below: what the two revised editions changed, from the 2022
+   edition's own "Amended by" list and a word comparison of the versions) and one line in constitution/README.md,
+   and commits them (`Kind: documentation`, author the Ministry of Legal Affairs, dated noon on 2022-12-31).
 """
 import argparse
 import datetime as dt
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -49,6 +54,29 @@ ITEMS = {
         named='art. 47(2)',
     ),
 }
+
+NOTES = {
+    "status": [],
+    "notes": [
+        {
+            "provision": "Constitution (whole text), version of 2012-12-31",
+            "note": "Revised edition of the Laws of Guyana authorised by L.R.O. 1/2012 (Law Revision Act, Cap. 2:02, s. 11). Its changes against the 2009 text are revision edits (gender-neutral wording, punctuation, capitalisation, corrections of the earlier consolidation); the official \"Amended by\" list names no Act between 5 of 2009 and 2 of 2015.",
+            "source": "https://web.archive.org/web/20210404214043id_/https://mola.gov.gy/sites/default/files/Cap.101%20Constitution.pdf"
+        },
+        {
+            "provision": "Constitution (whole text), version of 2022-12-31",
+            "note": "Revised edition authorised by L.R.O. 1/2022 (\"Current Authorised Pages 1 - 338 ... 1/2022\"). Its \"Amended by\" list names no Act after 1 of 2016; its changes against the 2016 text are revision edits only.",
+            "source": "https://www.mola.gov.gy/laws/Volume 1 Cap. 1.01 - 3.041785162884.pdf"
+        },
+        {
+            "provision": "Constitution, amending Acts 2007-2022",
+            "note": "Amended by (2022 edition, after 2006): 22 of 2007 (in the 2007-08-28 version), 5 of 2009 (Art. 119D, 2009-03-17), 2 of 2015 and 1 of 2016 (Third Schedule); each is held as its own dated commit.",
+            "source": "https://www.mola.gov.gy/laws/Volume 1 Cap. 1.01 - 3.041785162884.pdf"
+        }
+    ]
+}
+NOTES_LINE = ('Notes: [notes.json](notes.json) records the revised editions (L.R.O. 1/2012, 1/2022) behind the two '
+              'versions no Act explains, and the amending Acts since 2007.')
 
 
 def git(*a, env=None):
@@ -104,9 +132,31 @@ def ocr(pdf: Path) -> str:
     return '\n'.join(out)
 
 
+def notes(slug: str):
+    d = ROOT / 'constitution'
+    (d / 'notes.json').write_text(json.dumps(NOTES, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+    readme = (d / 'README.md').read_text(encoding='utf-8')
+    if NOTES_LINE not in readme:
+        (d / 'README.md').write_text(readme.rstrip('\n') + '\n\n' + NOTES_LINE + '\n', encoding='utf-8', newline='\n')
+    floor = int(git('log', '-1', '--format=%ct', 'HEAD').strip())
+    now = max(int(dt.datetime.now(dt.timezone.utc).timestamp()), floor)
+    email = f'{slug}-law@lexifina.com'
+    env = dict(os.environ, GIT_AUTHOR_NAME='Ministry of Legal Affairs, Laws of Guyana',
+               GIT_AUTHOR_EMAIL='mola@lawsofguyana.invalid', GIT_AUTHOR_DATE='2022-12-31T12:00:00-04:00',
+               GIT_COMMITTER_NAME='Lexifina', GIT_COMMITTER_EMAIL=email, GIT_COMMITTER_DATE=f'{now} +0000')
+    git('add', '--sparse', 'constitution/notes.json', 'constitution/README.md', 'tools/constitution/append.py')
+    msg = ('Constitution: notes on the revised editions of 2012 and 2022\n\n'
+           'The versions of 2012-12-31 and 2022-12-31 are the revised editions authorised by L.R.O. 1/2012 and\n'
+           'L.R.O. 1/2022; the official "Amended by" list names no Act after 1 of 2016, and every Act it names\n'
+           'since 2007 (5 of 2009, 2 of 2015, 1 of 2016) is held as its own dated commit.\n\n'
+           'In-force: 2022-12-31\nSource: https://www.mola.gov.gy/laws-of-guyana\nKind: documentation\n')
+    git('-c', 'user.name=Lexifina', '-c', f'user.email={email}', 'commit', '-q', '-m', msg, env=env)
+    print(git('log', '-1', '--format=%H').strip())
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['list', 'check', 'commit'])
+    ap.add_argument('cmd', choices=['list', 'check', 'commit', 'notes'])
     ap.add_argument('item', nargs='?')
     ap.add_argument('--src', default=str(ROOT / '.cache' / 'constitution'))
     ap.add_argument('--slug', default='guyana')
@@ -115,6 +165,8 @@ def main():
         for k, it in ITEMS.items():
             print(k, it['dir'], it['in_force'])
         return
+    if a.cmd == 'notes':
+        return notes(a.slug)
     it = ITEMS[a.item]
     folder = ROOT / it['dir']
     if a.cmd == 'check':
