@@ -291,3 +291,5 @@ Constitution · 6 versions, from 2007-08-28 (latest in force: 2022-12-31) · <ht
 | Second Schedule | [sch-2.md](sch-2.md) | 2 | 2022-12-31 |
 | Third Schedule | [sch-3.md](sch-3.md) | 4 | 2022-12-31 |
 | Fourth Schedule | [sch-4.md](sch-4.md) | 1 | 2012-12-31 |
+
+Notes: [notes.json](notes.json) records the revised editions (L.R.O. 1/2012, 1/2022) behind the two versions no Act explains, and the amending Acts since 2007.
