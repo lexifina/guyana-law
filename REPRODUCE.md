@@ -1,4 +1,4 @@
-# How this repository was made (Guyana)
+﻿# How this repository was made (Guyana)
 
 This file is written by the build on 2026-11-03, the day the source data was retrieved.
 
@@ -183,3 +183,4 @@ The commit messages are written by `build.py` from the source data.
 
 Model use at data-build time:
 - Legal text is retained from the already independently reviewed caption corrections and unchanged published provisions.
+
