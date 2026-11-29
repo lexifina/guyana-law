@@ -1,4 +1,4 @@
-# How this repository was made (Guyana)
+﻿# How this repository was made (Guyana)
 
 This file is written by the build on 2026-11-03, the day the source data was retrieved.
 
@@ -192,3 +192,5 @@ Model use at data-build time:
 - Corpus part 85-commercial: Claude Code with Claude Opus 5.5 (claude-opus-5-5) wrote Lexifina's code, chose the chapters and page ranges and read the amending-law lists from the front pages (checked against the page text); it did not write or alter any legal text.
 - GPT-6 wrote the parser and validation code, selected two official instruments and inspected their page images. It did not write or amend legal wording.
 - GPT-6 prepared source-date metadata and validation code. Legal text is retained from the already independently reviewed caption corrections and unchanged published provisions.
+
+| Acts of Parliament, Parliament of Guyana (acts/<year>/, 1,388 Acts; rebuilt in in-force-day order 2026-11-29) | <https://parliament.gov.gy/publications/acts-of-parliament/> | 2026-11-29 | none stated |

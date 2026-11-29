@@ -1,4 +1,4 @@
-# Guyana: law history in git
+﻿# Guyana: law history in git
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="data/effort-dark.svg">
@@ -9,7 +9,7 @@ The law of Guyana as a git history: one file per article or section, one commit 
 
 Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git history for every country's law: this is Guyana's national law, which global-law reads at `guyana/national/acts/`.
 
-**What is in it now:** 38 texts with 47 versions: the Constitution in 6 versions, from 2007 to 2022; 35 other chapters of the Laws of Guyana, four of them (the Criminal Law (Offences), High Court, Evidence and Defamation Acts) in both the 2012 and the 2022 revised editions; and the Constitution (Amendment) Acts 2015 and 2016 as enacted. [`REPRODUCE.md`](REPRODUCE.md) lists every act with its versions; each act's `README.md` lists its provisions and when they changed.
+**What is in it now:** 38 texts with 47 versions: the Constitution in 6 versions, from 2007 to 2022; 35 other chapters of the Laws of Guyana, four of them (the Criminal Law (Offences), High Court, Evidence and Defamation Acts) in both the 2012 and the 2022 revised editions; and the Constitution (Amendment) Acts 2015 and 2016 as enacted. [`REPRODUCE.md`](REPRODUCE.md) lists every act with its versions; each act's `README.md` lists its provisions and when they changed. Alongside them, cts/<year>/<NNN>-<slug>/ holds 1,388 Acts of Parliament as published (Parliament's listing, text layer only), one commit per Act on its in-force day; Acts that commence by order or notice, with retrospective effect, or that exist only as scans are held back.
 
 Each act has its own folder, one file per article or section: `constitution/sch-3.md` is the Third Schedule of the Constitution (Cap. 1:01), the bodies with financial autonomy, and `labour/sec-005.md` is section 5 of the Labour Act (Cap. 98:01).
 
@@ -63,7 +63,7 @@ Each change is credited to the Act whose own text inserts exactly those words (`
 
 ## What it does not show
 
-- **Most Guyanese law.** Only these 38 texts: no other chapter, no subsidiary legislation and no case law.
+- **Most Guyanese law.** Chapters of the Laws of Guyana beyond these 38 texts, subsidiary legislation and case law; Acts held back are listed under what is held (scans, commencement by order or notice, retrospective clauses).
 - **History before the oldest text online.** The Constitution of 1980 as enacted and five amending laws are not online, so its history starts with the 2010 consolidation (in force 28 August 2007); the other chapters start with a revised edition, and amendments a later edition includes (such as Acts 1 of 2014, 13 of 2018 and 15 of 2021 in the Evidence Act) are dated with that edition, not on their own day.
 - **Acts printed only as scans.** Act 12 of 2021 (Civil Law Act, s. 5(1)(b)), Acts 4 of 2023 and 11 of 2024 (Criminal Law (Procedure) Act), Act 13 of 2024 (Matrimonial Causes Act) and Act 21 of 2024 (Wills Act) have no text layer and no model may write legal text, so they are not applied: on those points these files are **not the law in force**.
 - **Other later amendments.** The Parliament's index of Acts has gaps (1977 to 1980, 1991 and 2002 are missing), so other chapters may have amendments that no source online shows.
