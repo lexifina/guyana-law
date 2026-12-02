@@ -1,0 +1,21 @@
+{
+ "corpus": "gy/national/acts",
+ "path": "guyana/national/acts",
+ "acts": 38,
+ "future_branch": "futuro",
+ "publisher": "Ministry of Legal Affairs, Laws of Guyana",
+ "name": "Guyana",
+ "code": "GY",
+ "language": "en",
+ "coverage": "38 acts, 51 dated versions from 1996-12-31 to 2022-12-31",
+ "history": "in-force",
+ "history_from": "1996-12-31",
+ "record_to": "2026-11-03",
+ "checked_on": "2026-11-03",
+ "record_note": "Publisher: Ministry of Legal Affairs, Laws of Guyana.",
+ "in_force_trailer": "In-force",
+ "citation": {
+  "file": "([^/]+)/sec-0*([0-9]+[a-z]?)\\.md",
+  "cites": "([Ss]ection|s\\.|§) ?{n}([^0-9a-zA-Z]|$)"
+ }
+}
