@@ -145,7 +145,7 @@ DECISIONS = [
 ]
 
 AI_USE = [
-    'Further chapters: Claude Code with Claude Opus 5.5 (claude-opus-5-5) wrote Lexifina's code, chose the chapters and editions and typed the amending-law lists from the front pages; it did not write or alter any legal text.',
+    'Further chapters: An AI model wrote Lexifina's code, chose the chapters and editions and typed the amending-law lists from the front pages; it did not write or alter any legal text.',
 ]
 
 
