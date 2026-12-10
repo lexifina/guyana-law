@@ -175,21 +175,21 @@ No second build of this corpus has been compared yet.
 
 ## What AI did and did not do
 
-The scripts that read the sources and build this repository were written by Claude Code running Claude Opus 5.5 (`claude-opus-5-5`) under Lexifina's direction.
+The scripts that read the sources and build this repository were written by an AI model under Lexifina's direction.
 
 No model wrote, translated or corrected legal text. No model runs at build time. Every word of law in this repository comes from the official sources above.
 
 The commit messages are written by `build.py` from the source data.
 
 Model use at data-build time:
-- Claude Code with Claude Opus 5.5 (claude-opus-5-5) wrote Lexifina's code and chose the sources and editions; it did not write or alter any legal text. The code is deterministic and runs no model; every line of law comes from an official PDF.
-- Further chapters: Claude Code with Claude Opus 5.5 (claude-opus-5-5) wrote Lexifina's code, chose the chapters and editions and typed the amending-law lists from the front pages; it did not write or alter any legal text.
-- Companies Act: Claude Code with Claude Opus 5.5 (claude-opus-5-5) wrote Lexifina's code, including the handling of range repeal notes and of the Fifth and Sixth Schedules, and typed the amending-law list from the front page; it did not write or alter any legal text.
-- Caps. 2:01, 5:03, 6:03 and 7:02: Claude Code with Claude Opus 5.5 (claude-opus-5-5) wrote Lexifina's code, chose the chapters and page ranges and typed the amending-law lists from the front pages; it did not write or alter any legal text.
-- Summary jurisdiction chapters: Claude Code with Claude Opus 5.5 (claude-opus-5-5) wrote Lexifina's code, chose the chapters and page ranges and read the amending-law lists from the front pages (by word position, checked against the page); it did not write or alter any legal text.
-- Family law chapters: Claude Code with Claude Opus 5.5 (claude-opus-5-5) wrote Lexifina's code, chose the chapters and page ranges and read the amending-law lists from the front pages (by word position, checked against the page); it did not write or alter any legal text.
-- Land chapters: Claude Code with Claude Opus 5.5 (claude-opus-5-5) wrote Lexifina's code, chose the chapters and page ranges and read the amending-law lists from the front pages (by word position, checked against the page); it did not write or alter any legal text.
-- Corpus part 85-commercial: Claude Code with Claude Opus 5.5 (claude-opus-5-5) wrote Lexifina's code, chose the chapters and page ranges and read the amending-law lists from the front pages (checked against the page text); it did not write or alter any legal text.
+- An AI model wrote Lexifina's code and chose the sources and editions; it did not write or alter any legal text. The code is deterministic and runs no model; every line of law comes from an official PDF.
+- Further chapters: An AI model wrote Lexifina's code, chose the chapters and editions and typed the amending-law lists from the front pages; it did not write or alter any legal text.
+- Companies Act: An AI model wrote Lexifina's code, including the handling of range repeal notes and of the Fifth and Sixth Schedules, and typed the amending-law list from the front page; it did not write or alter any legal text.
+- Caps. 2:01, 5:03, 6:03 and 7:02: An AI model wrote Lexifina's code, chose the chapters and page ranges and typed the amending-law lists from the front pages; it did not write or alter any legal text.
+- Summary jurisdiction chapters: An AI model wrote Lexifina's code, chose the chapters and page ranges and read the amending-law lists from the front pages (by word position, checked against the page); it did not write or alter any legal text.
+- Family law chapters: An AI model wrote Lexifina's code, chose the chapters and page ranges and read the amending-law lists from the front pages (by word position, checked against the page); it did not write or alter any legal text.
+- Land chapters: An AI model wrote Lexifina's code, chose the chapters and page ranges and read the amending-law lists from the front pages (by word position, checked against the page); it did not write or alter any legal text.
+- Corpus part 85-commercial: An AI model wrote Lexifina's code, chose the chapters and page ranges and read the amending-law lists from the front pages (checked against the page text); it did not write or alter any legal text.
 - GPT-6 wrote the parser and validation code, selected two official instruments and inspected their page images. It did not write or amend legal wording.
 - GPT-6 prepared source-date metadata and validation code. Legal text is retained from the already independently reviewed caption corrections and unchanged published provisions.
 

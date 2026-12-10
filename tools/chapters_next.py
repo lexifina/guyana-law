@@ -90,7 +90,7 @@ DECISIONS = {
         'Not added from this group: the Trade Marks Act Cap. 90:01 (its 203-page PDF is mostly forms and subsidiary legislation, left for a later pass); the Money Lenders Act Cap. 91:05 (the forms of its Second Schedule are a ledger table with turned headings and two pages printed only as images, which are not read without OCR).',
     ],
 }
-AI_USE = ['Corpus part {part}: Claude Code with Claude Opus 5.5 (claude-opus-5-5) wrote chapters_next.py, chose the chapters and page ranges and read the amending-law lists from the front pages (checked against the page text); it did not write or alter any legal text.']
+AI_USE = ['Corpus part {part}: An AI model wrote chapters_next.py, chose the chapters and page ranges and read the amending-law lists from the front pages (checked against the page text); it did not write or alter any legal text.']
 
 
 def build(part: str) -> dict:

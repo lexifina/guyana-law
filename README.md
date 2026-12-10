@@ -81,7 +81,7 @@ Each change is credited to the Act whose own text inserts exactly those words (`
 
 See [`LICENSE`](LICENSE). Neither source states a licence; the texts are official legal texts of Guyana, reproduced with attribution, and their copyright status is not confirmed. Lexifina's arrangement, commit messages, tables and tools are CC0 1.0.
 
-No model wrote, translated or corrected legal text; the scripts were written by AI models (Claude Opus 5.5 and GPT-6), as [`REPRODUCE.md`](REPRODUCE.md) records.
+No model wrote, translated or corrected legal text; the scripts were written by AI models (an AI model and GPT-6), as [`REPRODUCE.md`](REPRODUCE.md) records.
 
 ## Visualisations
 
