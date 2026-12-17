@@ -2,6 +2,16 @@
 "layout": "acts/<chapter>/ for the chapters of the Laws of Guyana; acts/<year>/<NNN>-<name>/ for the Acts of Parliament",
 "since": "2026-12-17",
 "note": "Before the layout move of 2026-12-17 these act folders were at the top level, named by the act id; paths maps each id to its folder. Acts not listed keep their folder.",
+"place": [
+[
+"(?:\\d{3}-|xf\\d+-)?.+-act-(1[6-9]\\d\\d|20[0-2]\\d)",
+"acts/\\1/\\g<0>"
+],
+[
+"(?!constitution$|constitucion$)[a-z][a-z0-9-]*",
+"acts/\\g<0>"
+]
+],
 "paths": {
 "bills-of-exchange": "acts/bills-of-exchange",
 "bills-of-sale": "acts/bills-of-sale",
